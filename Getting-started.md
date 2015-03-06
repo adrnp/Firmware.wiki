@@ -1,127 +1,91 @@
-This is **ALPHA** version of page!!!
+# PX4 Development Environment Setup for AA241x #
 
-## Getting IDE
-- [Windows x32/x64][ide-win-inst] -  Eclipse with all drivers installed
+Please follow the instructions for your operating system in order to setup the PX4 environment.
 
-- [Java (all platforms)][java-inst] - required for Eclipse
+ - [Windows](#Windows)
+ - [Mac](#Mac)
+ - [Linux](#Linux)
 
-## Download PX4 Firmware source
-Start → All Programs → PX4 Toolchain → PX4 Software download
+## Windows ##
 
-## Configuring IDE
-Start Eclipse (Start → All Programs → PX4 Toolchain → PX4 Eclipse). Select your workspace
+1. Download and run the [PX4 installer for windows](http://www.inf.ethz.ch/personal/lomeier/downloads/px4_toolchain_installer_v14_win.exe).
 
-Now you need to import existing PX4 Firware project into Eclipse. Select File → New → Makefile Project with Existing Code. Choose Cross GCC and Browse for the folder: c:\px4\Firmware
+	**Note**: if you do not have Java installed, please [install Java](http://www.java.com/en/download/) as it is needed to run Eclipse (comes with installer).
 
-Now open the tab on the right “Make Target” and press “New Make Target”. You should create the following Targets with "Same as the target name" checked:
+2. In the newly created programs menu, **PX4 Toolchain**, open up the **PX4 Console**.
 
-- archives
-- all
-- distclean
-- clean
-- upload px4fmu-v2_default
+	Assuming the toolchain was installed with a default path, this should open you to a console with path /c/px4/
 
+3. Run the following code to download the source code from git:
 
+		git clone https://github.com/adrnp/Firmware.git
+		cd Firmware
+		git checkout aa241x
+		git submodule init
+		git submodule update
+4. Start eclipse downloaded with the toolchain via: **Start -> All Programs -> PX4Toolchain -> PX4 eclipse**.
 
+	it is important you always start eclipse in this way for px4 code development!!!
 
-[ide-win-inst]:http://www.inf.ethz.ch/personal/lomeier/downloads/px4_toolchain_installer_v12_win.exe
-[java-inst]:http://www.java.com/en/download/
+5. The proposed workspace path is fine, and feel free to check if you don't want to get asked about this every time.
 
-## Upload PX4 Firmware onto controller
-This step is required only if you start from clean controller (no firmware).
+	![](https://pixhawk.org/_media/dev/windows_eclipse_configuration-1.png =250x200)
 
-Start the PX4 Console ("Start → All Programs → PX4 Toolchain → PX4 Console") and enter:
+6. To set up the project go to **File -> New -> Makefile Project with Existing Code**
 
-```Shell
-cd Firmware/
-make distclean 
-make archives  
-make
-make upload px4fmu-v2_default
-```
+	![](https://pixhawk.org/_media/dev/windows_eclipse_configuration-2.png)
 
-## Hello World!
-### File setup
-In Eclipse's source viewer find src/modules. Create directory px4_simple_app.  In this directory, create a new file named module.mk and add this content:
-```
-MODULE_COMMAND		= px4_simple_app
-SRCS			= px4_simple_app.c 
-```
-### Code
-Create a new C file named px4_simple_app.c in the px4_simple_app folder. Add this content:
-```C
-/**
- * @file px4_simple_app.c
- * Minimal application example for PX4 autopilot.
- */
- 
-#include <nuttx/config.h>
-#include <stdio.h>
-#include <errno.h>
- 
-__EXPORT int px4_simple_app_main(int argc, char *argv[]);
- 
-int px4_simple_app_main(int argc, char *argv[])
-{
-	printf("Hello Sky!\n");
-	return OK;
-}
-```
-### Register application
-The application is now complete and could be run, but it is not registered as NuttShell command yet. To enable the compilation of the application into the firmware, add it to the list of modules to build, which is here:
+7. Browse for the folder c:\px4\Firmware (if you downloaded the source code into the default location).  Choose Cross GCC for the list of Toolchain for Indexer Settings.
 
-[makefiles/config_px4fmu-v2_default.mk](https://github.com/PX4/Firmware/blob/master/makefiles/config_px4fmu-v2_default.mk). Add this content:
-```
-MODULES		+= modules/px4_simple_app
-```
+	![](https://pixhawk.org/_media/dev/windows_eclipse_configuration-5.png)
 
-### Build
-Start the PX4 Console ("Start → All Programs → PX4 Toolchain → PX4 Console".
+8. On the right hand side of the window open the **Make Target** tab and press on **New Make Target** and create the following targets:
 
-If app hasn't been registered yet, enter:
-```
-make archives
-make clean
-make px4fmu-v2_default
-```
+	![](https://pixhawk.org/_media/dev/windows_eclipse_configuration-6.png)
 
-If app has already been registered (incremental build), enter:
-```
-make px4fmu-v2_default
-```
+ - archives
+ - distclean
+ - clean
+ - px4fmu-v2_aa241x
+ - upload px4fmd-v2_aa241x
 
-### Upload
-Start the PX4 Console ("Start → All Programs → PX4 Toolchain → PX4 Console"), if not started yet, and enter:
-```
-make upload px4fmu-v2_default
-```
+	For those who want to speed up the make process and have a multicore cpu, feel free to instead of **px4fmu-v2_aa241x** create the target **-j4 px4fmu-v2_aa241x** where the 4 in **-j4** should be changed to be the number of cores you would like to make with.
 
-After that reset the board. Before resetting, this output will be shown:
-```
-Generating /Users/user/src/Firmware/Images/px4fmu.px4
-Loaded firmware for 5,0, waiting for the bootloader...
-```
+9. That's it for setting up the development environment, please read the source code overview and flashing firmware documents to figure out where it is your code goes and how to get it installed on the pixhawk.
 
-Once the board is reset, this output will be shown:
-```
-Found board 5,0 on /dev/tty.usbmodem1
-erase...
-program...
-verify...
-done, rebooting.
-```
+## Mac ##
 
-### Run application
-Go to NSH console. It should look like this:
-```
-nsh>
-```
+1. Follow these [PX4 Build Environment instructions](https://pixhawk.org/dev/minimal_build_env#mac_os_x).
+
+2. Follow these [PX4 Toolchain Installation instructions](https://pixhawk.org/dev/toolchain_installation_mac) up until the **Source/Firmware Download** instructions.
+
+3. Open a console, make a folder for your source code and download the code from github
+
+		mkdir ~/src
+		cd ~/src/
+		git clone https://github.com/adrnp/Firmware.git
+		cd Firmware
+		git checkout aa241x
+		git submodule init
+		git submodule update
+
+4. That's it for setting up the development environment, please read the source code overview and flashing firmware documents to figure out where it is your code goes and how to get it installed on the pixhawk.
 
 
-Type `px4_simple_app` and hit Enter:
-```
-nsh> px4_simple_app
-Hello Sky!
-```
+## Linux ##
 
-The application is now correctly registered with the system and can be extended to actually perform useful tasks.
+1. Follow these [PX4 Build Environment instructions](https://pixhawk.org/dev/minimal_build_env##gnulinux_ubuntudebiancentos).
+
+2. Follow these [PX4 Toolchain Installation instructions](https://pixhawk.org/dev/https://pixhawk.org/dev/toolchain_installation_lin) up until the **Source/Firmware Download** instructions.
+
+3. Open a console, make a folder for your source code and download the code from github
+
+		mkdir ~/src
+		cd ~/src/
+		git clone https://github.com/adrnp/Firmware.git
+		cd Firmware
+		git checkout aa241x
+		git submodule init
+		git submodule update
+
+4. That's it for setting up the development environment, please read the source code overview and flashing firmware documents to figure out where it is your code goes and how to get it installed on the pixhawk.
