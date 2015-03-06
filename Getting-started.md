@@ -1,4 +1,4 @@
-* PX4 Development Environment Setup for AA241x *
+**PX4 Development Environment Setup for AA241x**
 
 Please follow the instructions for your operating system in order to setup the PX4 environment.
 
