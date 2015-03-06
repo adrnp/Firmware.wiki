@@ -2,9 +2,9 @@
 
 Please follow the instructions for your operating system in order to setup the PX4 environment.
 
- - [Windows](#Windows)
- - [Mac](#Mac)
- - [Linux](#Linux)
+ - [Windows](#windows)
+ - [Mac](#mac)
+ - [Linux](#linux)
 
 ## Windows ##
 
