@@ -1,4 +1,4 @@
-# PX4 Development Environment Setup for AA241x #
+* PX4 Development Environment Setup for AA241x *
 
 Please follow the instructions for your operating system in order to setup the PX4 environment.
 
@@ -29,7 +29,7 @@ Please follow the instructions for your operating system in order to setup the P
 
 5. The proposed workspace path is fine, and feel free to check if you don't want to get asked about this every time.
 
-	![](https://pixhawk.org/_media/dev/windows_eclipse_configuration-1.png =250x200)
+	![](https://pixhawk.org/_media/dev/windows_eclipse_configuration-1.png)
 
 6. To set up the project go to **File -> New -> Makefile Project with Existing Code**
 
