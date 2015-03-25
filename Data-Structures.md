@@ -1,3 +1,4 @@
+# Data Structures #
 Below is a list of the data structures that you will encounter in the code and an explanation of the fields within each of the structures.
 
  - [Picture Result](#picture-result)
@@ -31,7 +32,7 @@ Note: while the i, j, and state arrays are 9 element long, only the first *num_c
 
 
 ## High Data ##
-The high data struct by default contains 16 float fields.  This struct is designed to be data that is populated from the high priority thread and is sent to the low priority thread, allowing for communication from high to low.
+The high data struct by default contains 16 float fields.  This struct is designed to be data that is populated from the high priority thread and is sent to the low priority thread, allowing for communication from high to low.  It can be access from both `aa241x_high_control_law.cpp` and `aa241x_low_control_law.cpp` files by calling the `high_data` variable.
 
 	src/modules/aa241x_high/high_data_struct.h	
 
@@ -54,7 +55,13 @@ The high data struct by default contains 16 float fields.  This struct is design
 		float HIGH_FIELD16;
 	};
 
-Note: in the file where this struct is defined, there are a series of #defines to allow you to customize the variable names of each of the fields.
+In the file where this struct is defined, there are a series of #defines to allow you to customize the variable names of each of the fields.  Below is an example of custom defined variable name:
+
+	#define HIGH_FIELD1 my_custom_var_name1;
+
+To then set the data to this struct with the custom variable name, the following code can be used in the `aa241x_high_control_law.cpp` file:
+
+	high_data.my_custom_var_name1 = my_float_variable1;
 
 The data type of each of the fields can be set to a limited number of data types:
 
@@ -74,11 +81,11 @@ This is a string of the labels that will be seen in the log file for the high da
  - the string has a max char length of 64 characters, you can not exceed that limit
  - you must have 16 different labels (each label is separated by a ','
 
-If you violate either of these conditions NO DATA FOR ANYTHING will be logged (that includes all other logged data, such as attitude, position, etc).
+**If you violate either of these conditions NO DATA FOR ANYTHING will be logged (that includes all other logged data, such as attitude, position, etc).**
 
 
 ## Low Data ##
-The low data struct servers much the same purpose as the high data struct, just in the opposite direction.  This strut contains data that you populate in the low priority thread to be sent to the high priority thread.
+The low data struct servers much the same purpose as the high data struct, just in the opposite direction.  This strut contains data that you populate in the low priority thread to be sent to the high priority thread.  It can be access from both `aa241x_high_control_law.cpp` and `aa241x_low_control_law.cpp` files by calling the `low_data` variable.
 
 
 	src/modules/aa241x_high/low_data_struct.h
@@ -141,7 +148,7 @@ If you want to access any of the parameters within your code, you can simple acc
 
 
 ## AAH Parameters ##
-Struct of your custom parameters for the high priority loop.  These parameters will only be accessible in the high priority module.
+Struct of your custom parameters for the high priority loop.  These parameters are only be accessible in the high priority module.
 
 	src/modules/aa241x_high/aa241x_high_params.h
 
@@ -155,7 +162,7 @@ These parameters can be accessed by any file in the high priority module with th
 	#include "aa241x_high_aux.h"
 
 ## AAL Parameters ##
-Struct of your custom parameters for the low priority loop.  These parameters will only be accessible in the low priority module.
+Struct of your custom parameters for the low priority loop.  These parameters are only be accessible in the low priority module.
 
 	src/modules/aa241x_low/aa241x_low_params.h
 
