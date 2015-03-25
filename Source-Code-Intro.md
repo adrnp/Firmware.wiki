@@ -1,7 +1,7 @@
 Below is a brief outline of the different elements you will encounter in the source code as you develop your control system.
 
  - [Notation](#notation)
- - [File Structure](#file_structure)
+ - [File Structure](#file-structure)
 
 ## Notation ##
 Just a quick note on some notation that has been used throughout the code.
