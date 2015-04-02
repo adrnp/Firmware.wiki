@@ -64,7 +64,7 @@ Most of these tabs will only need to be visited during the initial setup.  Durin
 4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.
 	![](images/sensors_setup.PNG)
 
-	 - Compass - more of an art than anything
+	 - Compass - more of an art than anything, [here is a great video](https://www.youtube.com/watch?v=DmsueBS0J3E)
 	 - Gryoscope - just let it sit flat face up
 	 - Accelerometer - set the Pixhawk on each side as instructed
 	 - Airspeed - calibrates static and dynamic pressure
