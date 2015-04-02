@@ -8,3 +8,5 @@ For your first flights using the Bixler, you will be using the default PX4 firmw
 1. Download and install QGroundControl from [these installers](http://adl.stanford.edu/groups/aa241x/wiki/b3882/Stanford_Pixhawk_Software.html).
 
 2. On the initial screen shown below, press **UPGRADE** and follow the instructions to install the PX4 firmware.  ![](https://github.com/adrnp/Firmware/wiki/images/inital_screen.png)
+
+[[/images/inital_screen.png]]
