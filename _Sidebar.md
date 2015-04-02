@@ -1,3 +1,6 @@
+### QGroundControl and installing default PX4 ###
+ - [Tutorial](https://github.com/adrnp/Firmware/wiki/QGroundControl-Tutorial)
+
 ### Everything you need to get up and running ###
  - [Getting Started](https://github.com/adrnp/Firmware/wiki/Getting-started)
  - [Compiling and Uploading](https://github.com/adrnp/Firmware/wiki/Compiling-and-Uploading-Code)
