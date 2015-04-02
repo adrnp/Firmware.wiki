@@ -53,10 +53,10 @@ These are instructions for Linux and MacOS --
 ``` > git submodule update --init ```
 4. Make the archives (this includes the NuttX operating system that hosts the autopilot software) <br>
 ``` > make archives```
-5. Make the autopilot software. You specify a version to make, in this case it's "px4fmu-v2_default" <br>
-``` > make px4fmu-v2_default```
+5. Make the autopilot software. You specify a version to make, for AA241X, we have "px4fmu-v2_aa241x" <br>
+``` > make px4fmu-v2_aa241x```
 6. Once that's successfully built, you can upload it! <br>
-``` > make upload px4fmu-v2_default ```
+``` > make upload px4fmu-v2_aa241x ```
 7. It will ask you to unplug and replug the autopilot. Let it do its thing, then read the prompt to check it was a successful upload.
 8. The same series of beeps will happen as the Simple Firmware Upload process, once it's done you should be able to connect up via qgroundcontrol
 
