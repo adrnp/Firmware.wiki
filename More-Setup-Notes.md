@@ -34,16 +34,17 @@ There is a full setup guide available on the PX4 website [here](https://pixhawk.
 
 There will be an important step for linux installs to allow shell log in to the autopilot.  This is covered [here](https://pixhawk.org/dev/toolchain_installation_lin#usb_device_configuration).
 
-On a Windows machine all of these steps can be accomplished with an MSI installer. However some of the features like logging into the autopilot's unix shell are a little trickier. Recommend you run a Ubuntu or MacOS for this one. 
+On a Windows machine all of these steps can be accomplished with an MSI installer. 
 
-Then you'll [download the source](https://pixhawk.org/dev/toolchain_installation_lin#sourcefirmware_download).  You'll need a github account for this step.  You should consider forking the repository to your own account in the near future, before you start major programming efforts.  This makes pulling updates from the project's main repository much cleaner. 
+Then you'll clone the [source](https://github.com/adrnp/Firmware/tree/aa241x).  You'll need a github account for this step.  You should consider [forking](https://help.github.com/articles/fork-a-repo/) the repository to your own account in the near future, before you start major programming efforts.  This makes pulling updates from the project's main repository much cleaner. 
 
-For an IDE, PX4 recommends sublime.  Another strong option is Eclipse CDT (the C++ version).  On Mac you can use Xcode. 
+For an IDE, PX4 recommends sublime.  Another strong option is Eclipse CDT (the C++ version).  On Windows you'll use the Eclipse distribution that comes with the installer.  On Mac you can use Xcode if you want. 
 
 ## Flash the Firmware
 
-Once you have the dependencies set up, and the source installed, now you can make! 
+Once you have the dependencies set up, and the source cloned, now you can make! 
 
+These are instructions for Linux and MacOS --
 1. Open a terminal in your cloned repository's directory. 
 2. Initialize the submodules <br>
 ``` > git submodule update --init ```
@@ -56,6 +57,7 @@ Once you have the dependencies set up, and the source installed, now you can mak
 6. It will ask you to unplug and replug the autopilot. Let it do its thing, then read the prompt to check it was a successful upload.
 7. The same series of beeps will happen as the Simple Firmware Upload process, once it's done you should be able to connect up via qgroundcontrol
 
+
 ## Connecting to the Autopilot's Command Line
 
 Once uploaded, the PX4 Firmware runs a super lightweight unix kernel called NuttX, which allows you to log in and interact via command line.  This is really useful for debugging and interfacing with the autopilot's applications that fly the vehicle. You should learn to exercise this!  
@@ -66,7 +68,7 @@ Recommended for Linux and MacOS is [screen](https://pixhawk.org/users/serial_con
 Recommend for Windows is [teraterm](https://pixhawk.org/users/serial_connection#teraterm)
 3. Then you need to find the serial interface port. <br>
 For Linux and MacOS, instructions [here](https://pixhawk.org/users/serial_connection#determine_ftdi_serial_device). <br>
-For Windows, you'll see a COM port option in later steps.
+For Windows, you'll see a COM port option in later steps
 4. Now you can log in -- <br>
 For Linux and MacOS, open a command line and run ``screen /dev/ttyUSB0 57600 8N1 ``` <br>
 For Windows, run TeraTerm, and if it doesn't connect right away, open File>New Connection, and choose the COM port that says PX4
@@ -78,13 +80,15 @@ Note - PX4-Firmware disables its USB port after 30 seconds, because they don't t
 
 Uploading the firmware does not change the parameter configuration of the vehicle (which you're about to set in the next steps).  However if the firmware changes enough such that new parameters have been added, especially for sensors, you should consider repeating the process of Configuration and Calibration. 
 
-To understand how the code is laid out, read the [developer's tutorials](https://pixhawk.org/dev/tutorials/start) and be sure to exercise the "[Hello Sky](https://pixhawk.org/dev/tutorials/start)" tutorial.
+To understand how the code is laid out, read the [developer's tutorials](https://pixhawk.org/dev/tutorials/start) and you can exercise the "[Hello Sky](https://pixhawk.org/dev/tutorials/start)" tutorial.
 
 # Configuration 
 
 Now that the firmware is uploaded, the autopilot's parameters need to be set.  This includes telling it what kind of frame it is, how many batteries it has, and how the sensors work.  Most if not all of this work can be done through qgroundcontrol. 
 
 ## Airframe Configuration 
+
+This is only needed if you are using a stock autopilot.  If you're using the AA241X Code, skip this step.
 
 1. Connect to your autopilot via a USB cable.
 2. In the Setup tab of qgroundcontrol, find the "Airframe Config" dialogue.   
@@ -96,6 +100,7 @@ Choosing this specific frame type pre-sets the typical PID control gains for the
 6. The autopilot will restart, and you should be set for the new frame type
 
 You can repeat this step to return the vehicle to default parameters.  Though you will have to do everything that comes after this step over again.
+
 
 ## Calibration 
 
@@ -124,12 +129,13 @@ Make sure that you can connect to the autopilot over the telemetry radio
 1. Power up the autopilot on battery power or usb power 
 2. Plug the telemetry radio into the ground computer 
 3. Open qgroundcontrol 
-4. Find the serial port for the device<br>this will be a "tty/USB0" device, not "tty/ACM0" device, which is the USB cable<br> 
+4. Find the serial port for the device.<br>
+Make sure it's the radio, not the autopilot if you are using USB power.<br> 
 5. Make sure the baud rate is set to 57600, this is the speed that data is sent over the connection, and has to be limited when talking over the 900MHz RF channel of these radios. 
 6. Connect up! 
-7. Make sure that the artificial ground moves when you tilt the vehicle
+7. If you see the artificial ground moves when you tilt the vehicle, then you're set!
 
 
 # Conclusion 
 
-Woot! That's it. 
+Ok now go work on your custom code!
