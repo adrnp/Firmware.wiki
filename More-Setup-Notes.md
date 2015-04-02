@@ -48,16 +48,16 @@ These are instructions for Linux and MacOS --
 1. Open a terminal in your cloned repository's directory. 
 2. Check-out the AA241X branch with <br>
 ``` > git checkout aa241x ```
-2. Initialize the submodules <br>
+3. Initialize the submodules <br>
 ``` > git submodule update --init ```
-3. Make the archives (this includes the NuttX operating system that hosts the autopilot software) <br>
+4. Make the archives (this includes the NuttX operating system that hosts the autopilot software) <br>
 ``` > make archives```
-4. Make the autopilot software. You specify a version to make, in this case it's "px4fmu-v2_default" <br>
+5. Make the autopilot software. You specify a version to make, in this case it's "px4fmu-v2_default" <br>
 ``` > make px4fmu-v2_default```
-5. Once that's successfully built, you can upload it! <br>
+6. Once that's successfully built, you can upload it! <br>
 ``` > make upload px4fmu-v2_default ```
-6. It will ask you to unplug and replug the autopilot. Let it do its thing, then read the prompt to check it was a successful upload.
-7. The same series of beeps will happen as the Simple Firmware Upload process, once it's done you should be able to connect up via qgroundcontrol
+7. It will ask you to unplug and replug the autopilot. Let it do its thing, then read the prompt to check it was a successful upload.
+8. The same series of beeps will happen as the Simple Firmware Upload process, once it's done you should be able to connect up via qgroundcontrol
 
 
 ## Connecting to the Autopilot's Command Line
