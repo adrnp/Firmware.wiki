@@ -45,6 +45,7 @@ For an IDE, PX4 recommends sublime.  Another strong option is Eclipse CDT (the C
 Once you have the dependencies set up, and the source cloned, now you can make! 
 
 These are instructions for Linux and MacOS --
+
 1. Open a terminal in your cloned repository's directory. 
 2. Check-out the AA241X branch with <br>
 ``` > git checkout aa241x ```
