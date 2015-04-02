@@ -70,7 +70,7 @@ Recommend for Windows is [teraterm](https://pixhawk.org/users/serial_connection#
 For Linux and MacOS, instructions [here](https://pixhawk.org/users/serial_connection#determine_ftdi_serial_device). <br>
 For Windows, you'll see a COM port option in later steps
 4. Now you can log in -- <br>
-For Linux and MacOS, open a command line and run ``screen /dev/ttyUSB0 57600 8N1 ``` <br>
+For Linux and MacOS, open a command line and run ```screen /dev/ttyUSB0 57600 8N1 ``` <br>
 For Windows, run TeraTerm, and if it doesn't connect right away, open File>New Connection, and choose the COM port that says PX4
 6. After starting the session, press Enter a few times to get the prompt.
 
