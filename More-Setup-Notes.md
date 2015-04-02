@@ -46,6 +46,8 @@ Once you have the dependencies set up, and the source cloned, now you can make!
 
 These are instructions for Linux and MacOS --
 1. Open a terminal in your cloned repository's directory. 
+2. Check-out the AA241X branch with <br>
+``` > git checkout aa241x ```
 2. Initialize the submodules <br>
 ``` > git submodule update --init ```
 3. Make the archives (this includes the NuttX operating system that hosts the autopilot software) <br>
