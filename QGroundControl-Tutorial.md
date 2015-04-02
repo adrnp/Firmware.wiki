@@ -61,6 +61,8 @@ Most of these tabs will only need to be visited during the initial setup.  Durin
 
 	If you are interested in using the other modes to see what they do, feel free to drag other modes to channel 6 (and 7 for those of you using a 7 channel remote).
 
+	Find out more about what the flight modes mean [here](https://pixhawk.org/users/system_modes)
+
 4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.
 	![](images/sensors_setup.PNG)
 
