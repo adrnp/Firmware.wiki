@@ -55,7 +55,7 @@ Most of these tabs will only need to be visited during the initial setup.  Durin
 
 2. Radio tab: calibrate your r/c radio by clicking on the calibrate button and following the onscreen instructions.  If it prompts you, configure a switch for Main Mode only.
 
-Press skip for the following setup options in the configuration:
+     Press skip for the following setup options in the configuration:
  - flaps
  - aux1
  - aux2
