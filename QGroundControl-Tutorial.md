@@ -54,6 +54,15 @@ Most of these tabs will only need to be visited during the initial setup.  Durin
 	![](images/airframe_setup.PNG)
 
 2. Radio tab: calibrate your r/c radio by clicking on the calibrate button and following the onscreen instructions.  If it prompts you, configure a switch for Main Mode only.
+
+Press skip for the following setup options in the configuration:
+ - flaps
+ - aux1
+ - aux2
+
+
+You only need to set the main mode switch.
+
 	![](images/radio_config.PNG)
 
 3. Flight Modes tab: Ensure that you have Main Mode set to Channel 5.  If you screen looks like the following: ![](images/flight_modes_none.PNG) drag and drop the Main Mode box to Channel 5.  Your screen should look like the following:
