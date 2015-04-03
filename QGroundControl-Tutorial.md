@@ -55,10 +55,10 @@ Most of these tabs will only need to be visited during the initial setup.  Durin
 
 2. Radio tab: calibrate your r/c radio by clicking on the calibrate button and following the onscreen instructions.  If it prompts you, configure a switch for Main Mode only.
 
-     Press skip for the following setup options in the configuration:
- - flaps
- - aux1
- - aux2
+	Press skip for the following setup options in the configuration:
+	 - flaps
+	 - aux1
+	 - aux2
 
 
 You only need to set the main mode switch.
@@ -72,8 +72,10 @@ You only need to set the main mode switch.
 
 	Find out more about what the flight modes mean [here](https://pixhawk.org/users/system_modes)
 
-4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.
+4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.  Do ths once the pixhawk has been installed into your airframe!
 	![](images/sensors_setup.PNG)
+
+	Note: skip these until your pixhawk is mounted into your airframe.
 
 	 - Compass - more of an art than anything, [here is a great video](https://www.youtube.com/watch?v=DmsueBS0J3E)
 	 - Gryoscope - just let it sit flat face up
