@@ -7,6 +7,16 @@ This tutorial is broken up into 3 parts:
  - [Initial Configurations](initial-configurations)
  - [Fly Window](fly-window)
 
+You will need to have the correct drivers installed in order to be able to connect to the pixhawk, and this of course once again depends on operating system.
+
+Windows:
+ - if you have installed the development environment, you will be good to go on the drivers so don't worry
+ - [USB drivers can be found here](https://pixhawk.org/firmware/downloads)
+ - if you are running windows 8 you may find yourself [needing to follow these instructions](https://pixhawk.org/users/drivers_win)
+
+Mac:
+ - a bit of a hack, but [install APMPlanner 2.0](http://ardupilot.com/downloads/?did=90) which will also install the necessary drivers and then you will be set to go
+
 ## Installing Firmware and Connecting ##
 For your first flights using the Bixler, you will be using the default PX4 firmware which will be installed using QGroundControl.  You will also need to configure several aspects of the hardware.  To guide you through the process please follow these steps:
 
