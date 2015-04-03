@@ -36,7 +36,7 @@ For your first flights using the Bixler, you will be using the default PX4 firmw
 	![](images/add_link_options.PNG)
 
 	**Notes on link connections:**
-	 - Link menu should automatically fill in the correct COM port, if it does not, you can find it in the *device manager*
+	 - Link menu should automatically fill in the correct COM port (usb-modem for you mac folks), if it does not, you can find it in the *device manager*
 	 - Make sure you have selected the correct baud rate
 		 - Hardwired connections to the pixhawk have baud rates of 115200
 		 - Wireless connections to the pixhawk (through the 3DR radio) have baud rates of 57600
