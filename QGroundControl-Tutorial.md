@@ -71,7 +71,7 @@ Most of these tabs will only need to be visited during the initial setup.  Durin
 	 - Accelerometer - set the Pixhawk on each side as instructed
 	 - Airspeed - calibrates static and dynamic pressure
 
-5. Power tab: For the Bixler batteries make sure the cell count is 3, the max voltage is 4.2 and the min voltage is 3.2V.
+5. Power tab: For the Bixler batteries make sure the cell count is 3, the max voltage is 4.2 and the min voltage is 3.4V.
 
 6. Safety and Parameters: no need to change anything here at the moment.
 
