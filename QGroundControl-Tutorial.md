@@ -15,7 +15,8 @@ Windows:
  - if you are running windows 8 you may find yourself [needing to follow these instructions](https://pixhawk.org/users/drivers_win)
 
 Mac:
- - a bit of a hack, but [install APMPlanner 2.0](http://ardupilot.com/downloads/?did=90) which will also install the necessary drivers and then you will be set to go
+ - for those of you running Snow Leopard / Lion you'll need to [install the FTDI drivers required](http://www.ftdichip.com/Drivers/VCP/MacOSX/FTDIUSBSerialDriver_v2_2_18.dmg)
+	 - if that doesn't work: a bit of a hack, but [install APMPlanner 2.0](http://ardupilot.com/downloads/?did=90) which will also install the necessary drivers and then you will be set to go
 
 ## Installing Firmware and Connecting ##
 For your first flights using the Bixler, you will be using the default PX4 firmware which will be installed using QGroundControl.  You will also need to configure several aspects of the hardware.  To guide you through the process please follow these steps:
