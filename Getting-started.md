@@ -55,7 +55,7 @@ Please follow the instructions for your operating system in order to setup the P
 
 ## Mac ##
 
-1. Follow these [PX4 Build Environment instructions](https://pixhawk.org/dev/minimal_build_env#mac_os_x).
+1. Follow these [PX4 Build Environment instructions](https://pixhawk.org/dev/minimal_build_env#mac_os_x) up to the OpenOCD JTAG Adapter section (you do not need to go beyond that point).
 
 2. Follow these [PX4 Toolchain Installation instructions](https://pixhawk.org/dev/toolchain_installation_mac) up until the **Source/Firmware Download** instructions.
 
