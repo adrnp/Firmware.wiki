@@ -83,7 +83,7 @@ You only need to set the main mode switch.
 
 	Find out more about what the flight modes mean [here](https://pixhawk.org/users/system_modes)
 
-4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.  Do ths once the pixhawk has been installed into your airframe!
+4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.  Do ths once the pixhawk has been installed into your airframe!  Sensor calibration teaches the autopilot the orientations of your sensors and their behavior characteristics, in order to provide accurate state estimations.
 	![](images/sensors_setup.PNG)
 
 	Note: skip these until your pixhawk is mounted into your airframe.
@@ -91,6 +91,7 @@ You only need to set the main mode switch.
 	 - Compass - more of an art than anything, [here is a great video](https://www.youtube.com/watch?v=DmsueBS0J3E)
 	 - Gryoscope - just let it sit flat face up
 	 - Accelerometer - set the Pixhawk on each side as instructed
+	Here, you must rest the vehicle on each of its six sides. First, let it sit normally on the table or floor. When it indicates that this is complete, put it in any of the remaining five orientations. The order in which you do these is not important. You want to put the vehicle upside down, and let it calibrate. Then nose down (hold it up), nose up, right side up, left side up.
 	 - Airspeed - calibrates static and dynamic pressure
 
 5. Power tab: For the Bixler batteries make sure the cell count is 3, the max voltage is 4.2 and the min voltage is 3.4V.
