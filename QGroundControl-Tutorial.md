@@ -90,9 +90,10 @@ You only need to set the main mode switch.
 
 	 - Compass - more of an art than anything, [here is a great video](https://www.youtube.com/watch?v=DmsueBS0J3E)
 	 - Gryoscope - just let it sit flat face up
-	 - Accelerometer - set the Pixhawk on each side as instructed
+	 - Accelerometer - set the Pixhawk on each side as instructed.
+
 	Here, you must rest the vehicle on each of its six sides. First, let it sit normally on the table or floor. When it indicates that this is complete, put it in any of the remaining five orientations. The order in which you do these is not important. You want to put the vehicle upside down, and let it calibrate. Then nose down (hold it up), nose up, right side up, left side up.
-	 - Airspeed - calibrates static and dynamic pressure
+	 - Airspeed - calibrates static and dynamic pressure.  You will first let it sit in an area with no airflow and then once prompted you will have to create airflow for the sensor.
 
 5. Power tab: For the Bixler batteries make sure the cell count is 3, the max voltage is 4.2 and the min voltage is 3.4V.
 
