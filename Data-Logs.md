@@ -13,6 +13,8 @@ Your flight data will be logged in 2 different places during your flight:
 
 ## Log File Details
 
+Work in progress, will be updating for the next hour or so.
+
 Alphabetical list of all the log categories you will encounter.
 
 **ADAT** - AA241x Data
