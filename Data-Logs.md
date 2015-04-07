@@ -11,9 +11,9 @@ Your flight data will be logged in 2 different places during your flight:
 2. **Telemetry logs** (onboard ground station) - These are logs generate by QGroundControl that log the data coming down from the pixhawk at a much lower rate than above.
  - These logs can be read by QGroundControl in a playback mode in order for you to watch your flight on the ground station software after your flight is finished
 
-## Log File Details ##
+## Log File Details
 
-This is a work in progress, will be updating through the next hour or so.  Alphabetical list of all the log categories you will encounter.
+Alphabetical list of all the log categories you will encounter.
 
 **ADAT** - AA241x Data
 
@@ -27,7 +27,7 @@ Only present in the AA241x version of the code.  This contains the calculated au
  - *v* [m/s] - body velocity in the y direction
  - *w* [m/s] - body velocity in the z direction
 
-**AIR1**
+**AIR1** - Air Sensor Data
 
 Contains sensor information related to the air.
  - *BaroAlit*
@@ -40,9 +40,9 @@ Contains sensor information related to the air.
 **AIRS** - Airspeed
 
 Contains airspeed information.
- - *AirTemp*
- - *IndSpeed*
- - *TrueSpeed*
+ - *AirTemp* [C] - air temperature used to filter baro pressure information
+ - *IndSpeed* [m/s] - indicated airspeed
+ - *TrueSpeed* [m/s] - true airspeed
 
 **AMIS** - AA241x Mission Status
 
@@ -62,7 +62,25 @@ This contains the output for the acutators in control group 1.  Control group 1 
 
 **ATSP** - Attitude Setpoint
 
+This contains the setpoint information for the attitude.  These fields can be set by setting the *_desired variables from either the high or low module.
+ - *PitchSp*
+ - *RollSp*
+ - *ThrustSp*
+ - *YawSP*
+
 **ATT** - **Att**itude
+
+This contains all of the attitude information.
+ - *GX* [?] - Compensated gravity vector x direction
+ - *GY* [?] - Compensated gravity vector y direction
+ - *GZ* [?] - Compensated gravity vector z direction
+ - *Pitch* [rad] - pitch ranges from -pi/2..pi/2
+ - *PitchRate* [rad/sec] - pitch rate
+ - *Roll* [rad] - roll ranges from -pi..pi
+ - *RollRate* [rad/sec] - roll rate
+ - *Yaw* [rad] - yaw ranges from -pi..pi
+ - *YawRate* [rad/sec] - yaw rate
+ - *qw*, *qx*, *qy*, *qz* - quaternions
 
 **ATTC** - Actuator Controls
 
