@@ -73,9 +73,7 @@ This contains the setpoint information for the attitude.  These fields can be se
 **ATT** - **Att**itude
 
 This contains all of the attitude information.
- - *GX* [?] - Compensated gravity vector x direction
- - *GY* [?] - Compensated gravity vector y direction
- - *GZ* [?] - Compensated gravity vector z direction
+ - *GX*, *GY*, *GZ* [?] - Compensated gravity vector
  - *Pitch* [rad] - pitch ranges from -pi/2..pi/2
  - *PitchRate* [rad/sec] - pitch rate
  - *Roll* [rad] - roll ranges from -pi..pi
@@ -128,7 +126,7 @@ Only present in the AA241x version of the code.  Contains information on the pro
 
 This should not be present in the AA241x code logs.  Optical flow sensor data.  Not of interest.
 
-**GPSOS**
+**GPSOS** - GPS Fused
 
 The fused GPS position estimate. It is not the raw GPS measurement. Position as calculated by the position estimator which will take more sources of information into account than just GPS, e.g. control inputs of the vehicle in a Kalman-filter implementation.
  - *Alt* [m] - altitude AMSL (Above Mean Sea Level)
@@ -142,7 +140,7 @@ The fused GPS position estimate. It is not the raw GPS measurement. Position as 
  - *VelN* [m/s] - ground northwards velocity
 
 
-**GPS**
+**GPS** - GPS Raw
 
 Raw GPS position in WGS84 coordinates.  This is not the the data that is used to provide you with North, East, Down positions.
  - *Alt*
@@ -161,19 +159,76 @@ Raw GPS position in WGS84 coordinates.  This is not the the data that is used to
  - *VelE*
  - *VelN*
 
-**GPSP**
-**GS0A**
-**GS0B**
-**GS1A**
+**GPSP** - GPS Setpoint
 
-**IMU**
-**IMU1**
-**IMU2**
+GPS position setpoint.  Currently not being used, but watch for updates.
 
-**LPOS**
-**LPSP**
+**GS0A**, **GS0B**, **GS1A**, **GS1A**
 
-**OUT0**
+Detailed information on all the GPS satellites in view.  Only active in extended logging which is not being used.
+
+**HIGH** - High Priority Data
+
+Only present in the AA241x code.  The custom high priority module data.
+
+**IMU** - Inertial Measurement Unit
+
+Scaled and filtered data from the onboard sensors.
+ - *AccX* [m/s^2] - accelerometer reading x direction (body acceleration x direction)
+ - *AccY* [m/s^2] - accelerometer reading y direction (body acceleration y direction)
+ - *AccZ* [m/s^2] - accelerometer reading z direction (body acceleration z direction)
+ - *GyroX* [rad/sec] - gyroscope reading x direction
+ - *GyroY* [rad/sec] - gyroscope reading y direction
+ - *GyroZ* [rad/sec] - gyroscope reading z direction
+ - *MagX* [Gs] - magnetometer reading x direction
+ - *MagY* [Gs] - magnetometer reading y direction
+ - *MagZ* [Gs] - magnetometer reading z direction
+
+**IMU1**, **IMU2** - Inertial Measurement Unit Sensors (2) (3)
+
+Continued inertial measurement unit sensor information.  Gives data from secondary sensors.  Not used in the AA241x code.
+
+**LOW** - Low Priority Data
+
+Only present in the AA241x code.  The custom low priority module data.
+
+
+**LPOS** - Local Position
+
+Fused local position.
+ - *Dist*
+ - *DistR*
+ - *EPH*
+ - *EPV*
+ - *GFlg*
+ - *PFlg*
+ - *RAlt*
+ - *RLat*
+ - *RLon*
+ - *VX*
+ - *VY*
+ - *VZ*
+ - *X*
+ - *Y*
+ - *Z* [m] - downward relative position based on fused baro and GPS measurement (0 is altitude where Pixhawk was turned on)
+
+
+**LPSP** - Local Position Setpint
+
+Setpoint of local position.  Not used in the AA241x code.
+
+**OUT0** - True Actuator Output
+
+Output PWM signal to the control servos.
+ - *OUT0* - roll servo
+ - *OUT1* - pitch servo
+ - *OUT2* - yaw servo
+ - *OUT3* - throttle (speed controller)
+
+**PICD** - Picture Details
+
+**PICR** - Picture Result
+
 
 **PWR**
 
@@ -198,11 +253,10 @@ Raw GPS position in WGS84 coordinates.  This is not the the data that is used to
 
 
 
-**PICR**
-**PICD**
+
 **WDRP**
-**HIGH**
-**LOW**
+
+
 
 **TIME**
 **VER**
