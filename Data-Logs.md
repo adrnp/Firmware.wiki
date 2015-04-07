@@ -32,7 +32,7 @@ Only present in the AA241x version of the code.  This contains the calculated au
 **AIR1** - Air Sensor Data
 
 Contains sensor information related to the air.
- - *BaroAlt*
+ - *BaroAlit*
  - *BaroPa*
  - *BaroTmp*
  - *DiffPres*
@@ -56,11 +56,11 @@ Only present in the AA241x version of the code.  This constains the current miss
 
 **ARSP** - Attitude Rate Setpoint
 
-This constains the setpoint information for the attitude rate.  None of these fields will concern you.
+This constains the setpoint information for the attitude rate.  Not of interest.
 
 **ATC1** - Actuator Controls Group 1
 
-This contains the output for the acutators in control group 1.  Control group 1 is not used for your aircraft so none of these fields will concern you.
+This contains the output for the acutators in control group 1.  Control group 1 is not used for your aircraft so none of these fields will be of interest.
 
 **ATSP** - Attitude Setpoint
 
@@ -86,9 +86,11 @@ This contains all of the attitude information.
 
 **ATTC** - Actuator Controls
 
-This contains the output for the main actuators.  Values are bound between -1..1 with the exception of throttle which is bound from 0..1.
-
-
+This contains the output for the main actuators.  Values are bound between -1..1 with the exception of throttle which is bound from 0..1.  These values will get converted by the pixhawk to the required PWM values for the servos.
+ - *Pitch* - the output to the pitch actuator
+ - *Roll* - the output to the roll actuator
+ - *Thrust* - the output for the thrust
+ - *Yaw* - the output to the yaw actuator
 
 **BATT** - Battery Status
 
@@ -98,20 +100,67 @@ Contains information on the battery.
  - *V* [V] - the battery voltage
  - *VFilt* [V] - filtered battery voltage
 
+**DIST** - Range Finder
 
-**BG1B**
+This should not be present in the AA241x code logs.  Rangefinder distance.  Not of interest.
 
-**DIST**
+**ENCD** - Encoder Status
 
+Information on the encodes.  Not of interest.
 
-**ENCD**
-**ETS0**
-**EST1**
+**ESC** - Speed Controller
 
-**FLOW**
+Contains information from the speed controller, though none of this information will be populated by the ESCs being used.  Not of interest.
+
+**ETS0** - Estimator (1/2)
+
+Estimator status information.  Data from the estimator that does all the state estimation to be able to monitor the estimator's performance.  Not immediately of interest, but definitely interesting.
+
+**EST1** - Estimator (2/2)
+
+Continued estimator status information.
+
+**FIRE**
+
+Only present in the AA241x version of the code.  Contains information on the propagation of the fire (though not reliable at the moment).
+
+**FLOW** - Optical Flow Sensor
+
+This should not be present in the AA241x code logs.  Optical flow sensor data.  Not of interest.
+
+**GPSOS**
+
+The fused GPS position estimate. It is not the raw GPS measurement. Position as calculated by the position estimator which will take more sources of information into account than just GPS, e.g. control inputs of the vehicle in a Kalman-filter implementation.
+ - *Alt* [m] - altitude AMSL (Above Mean Sea Level)
+ - *EPH* - standard deviation of estimate horizontally
+ - *EPV* - standard deviation of vertical
+ - *Lat* [deg*1e7] - latitude in degree * 1e7
+ - *Lon* [deg*1e7] - longitude in degree * 1e7
+ - *TALT* [m] - terrain altitude (WGS84)
+ - *VelD* [m/s] - ground downward velocity
+ - *VelE* [m/s] - ground eastwards velocity
+ - *VelN* [m/s] - ground northwards velocity
+
 
 **GPS**
-**GPSOS**
+
+Raw GPS position in WGS84 coordinates.  This is not the the data that is used to provide you with North, East, Down positions.
+ - *Alt*
+ - *Cog*
+ - *EPH*
+ - *EPV*
+ - *Fix*
+ - *GPSTime*
+ - *J*
+ - *Lat*
+ - *Lon*
+ - *N*
+ - *SNR*
+ - *TALT*
+ - *VelD*
+ - *VelE*
+ - *VelN*
+
 **GPSP**
 **GS0A**
 **GS0B**
@@ -148,7 +197,7 @@ Contains information on the battery.
 
 
 
-**FIRE**
+
 **PICR**
 **PICD**
 **WDRP**
