@@ -8,7 +8,8 @@ For those of you who will be working with developing the software for your fligh
 
 ## QGroundControl and Default PX4 ##
 1. [Tutorial](https://github.com/adrnp/Firmware/wiki/QGroundControl-Tutorial)
-2. [Data Logs](https://github.com/adrnp/Firmware/wiki/Data-Logs)
+2. [Downloading Data Logs](https://github.com/adrnp/Firmware/wiki/Data-Logs)
+3. [Data Log Details](https://github.com/adrnp/Firmware/wiki/Log-Details)
 
 Note: for the Bixler assignments, you will be using the default PX4 code.  See the above tutorial for explanations on how to set that up.
 
@@ -20,6 +21,7 @@ Note: for the Bixler assignments, you will be using the default PX4 code.  See t
 1. [Source code intro](https://github.com/adrnp/Firmware/wiki/Source-Code-Intro)
 2. [Writing your code](https://github.com/adrnp/Firmware/wiki/Your-Code)
 3. [Data structures you will encounter](https://github.com/adrnp/Firmware/wiki/Data-Structures)
+4. [Data Log Details](https://github.com/adrnp/Firmware/wiki/Log-Details)
 
 ## Other Resources ##
 1. [Main PX4 Website](https://pixhawk.org/choice)
