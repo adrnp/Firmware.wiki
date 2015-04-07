@@ -32,7 +32,7 @@ Only present in the AA241x version of the code.  This contains the calculated au
 **AIR1** - Air Sensor Data
 
 Contains sensor information related to the air.
- - *BaroAlit*
+ - *BaroAlt*
  - *BaroPa*
  - *BaroTmp*
  - *DiffPres*
