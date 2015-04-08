@@ -57,8 +57,8 @@ Here is a brief mapping between the variables you have access to in your code an
 [**RC**](#rc---rc)
  - `man_roll_in` -> *CH0*
  - `man_pitch_in` -> *CH1*
- - `man_yaw_in` -> *CH2*
- - `man_throttle_in` -> *CH3*
+ - `man_throttle_in` -> *CH2*
+ - `man_yaw_in` -> *CH3*
  - `man_flaps_in` -> *CH4*
  - `man_aux1_in` -> *CH5*
  - `man_aux2_in` -> *CH6*
