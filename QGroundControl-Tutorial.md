@@ -85,7 +85,7 @@ You only need to set the main mode switch.
 
 	Find out more about what the flight modes mean [here](https://pixhawk.org/users/system_modes)
 
-4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.  Do ths once the pixhawk has been installed into your airframe!  Sensor calibration teaches the autopilot the orientations of your sensors and their behavior characteristics, in order to provide accurate state estimations.
+4. Sensors tab: For each sensor click on that sensor and follow the onscreen instructions for calibration.  Do this once the pixhawk has been installed into your airframe!  Sensor calibration teaches the autopilot the orientations of your sensors and their behavior characteristics, in order to provide accurate state estimations.
 	![](images/sensors_setup.PNG)
 
 	Note: skip these until your pixhawk is mounted into your airframe.
