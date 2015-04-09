@@ -5,9 +5,9 @@ The ground station we will be using for communication and monitoring of your UAV
 Please make sure to do all of the steps before flying!
 
 This tutorial is broken up into 3 parts:
- - [Installing Firmware and Connecting](installing-firmware-and-connecting) - THIS IS ONLY REQUIRED IF YOU WANT TO REINSTALL THE DEFAULT PX4 FIRMWARE (at this point you should all be moving to using the AA241x version of PX4)
- - [Initial Configurations](initial-configurations)
- - [Fly Window](fly-window)
+ - [Installing Firmware and Connecting](#installing-firmware-and-connecting) - THIS IS ONLY REQUIRED IF YOU WANT TO REINSTALL THE DEFAULT PX4 FIRMWARE (at this point you should all be moving to using the AA241x version of PX4)
+ - [Pixhawk Configurations](#pixhawk-configurations)
+ - [Fly Window](#fly-window)
 
 You will need to have the correct drivers installed in order to be able to connect to the pixhawk, and this of course once again depends on operating system.
 
@@ -48,7 +48,7 @@ For your first flights using the Bixler, you will be using the default PX4 firmw
 4. Connect to the pixhawk by selecting **Connect** in the top right.  Should get to the *Setup* window:
 	![](images/first_time_connection.PNG)
 
-## Initial Configurations ##
+## Pixhawk Configurations ##
 Now that you have the firmware installed and are connected to the Pixhawk, you will need to do initial configurations of the hardware.  The *Setup* window has the following tabs:
 
  - Summary - a quick overview of the status of the hardware and software
