@@ -5,7 +5,7 @@ The ground station we will be using for communication and monitoring of your UAV
 Please make sure to do all of the steps before flying!
 
 This tutorial is broken up into 3 parts:
- - [Installing Firmware and Connecting](installing-firmware-and-connecting)
+ - [Installing Firmware and Connecting](installing-firmware-and-connecting) - THIS IS ONLY REQUIRED IF YOU WANT TO REINSTALL THE DEFAULT PX4 FIRMWARE (at this point you should all be moving to using the AA241x version of PX4)
  - [Initial Configurations](initial-configurations)
  - [Fly Window](fly-window)
 
