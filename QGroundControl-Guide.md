@@ -1,8 +1,11 @@
 # A Guide to Using QGroundControl #
 
+The ground station we will be using for communication and monitoring of your UAV is called QGroundControl.  The installers for QGroundControl (for each operating system) can be found [here on the aa241x website](http://adl.stanford.edu/groups/aa241x/wiki/b3882/Stanford_Pixhawk_Software.html).
+
 This guide provides a bit of an explanation of the different aspects of QGroundControl.  It has been split up by main window and then tabs or elements within the window.  The different windows can be accessed by selected their respective title in the top bar:
 ![](images/top_bar.PNG)
 
+- [Communications Link](#communications-link)
 - [Setup](#setup)
 	- [Summary](#summary)
 	- [Firmware](#firmware)
@@ -17,6 +20,35 @@ This guide provides a bit of an explanation of the different aspects of QGroundC
 - [Fly](#fly)
 - [Analyze](#analyze)
 
+You will need to have the correct drivers installed in order to be able to connect to the pixhawk, and this of course once again depends on operating system.
+
+Windows:
+ - if you have installed the development environment, you will be good to go on the drivers so don't worry
+ - [USB drivers can be found here](https://pixhawk.org/firmware/downloads)
+ - if you are running windows 8 you may find yourself [needing to follow these instructions](https://pixhawk.org/users/drivers_win)
+
+Mac:
+ - for those of you running Snow Leopard / Lion you'll need to [install the FTDI drivers required](http://www.ftdichip.com/Drivers/VCP/MacOSX/FTDIUSBSerialDriver_v2_2_18.dmg)
+	 - if that doesn't work: a bit of a hack, but [install APMPlanner 2.0](http://ardupilot.com/downloads/?did=90) which will also install the necessary drivers and then you will be set to go
+
+### Communications Link ###
+In order to connect to your Pixhawk, you need to make sure to configure the communication link.  If you have already set up the link, then simply connect by hitting the connect button. Note: you need 2 different connections for wired and wireless connections as they communicate with different baud rates and on different devices.
+
+In the top right, select on add link, or go to **File -> Manage Communications Links** to open the comms link manager.  On the following screen select add
+
+![](images/add_link_menu.PNG)
+
+Then fill out the information for your link.
+
+![](images/add_link_options.PNG)
+
+**Notes on link connections:**
+
+ - Link menu should automatically fill in the correct COM port (usb-modem for you mac folks), if it does not, you can find it in the *device manager*
+ - Make sure you have selected the correct baud rate
+	 - Hardwired connections to the pixhawk have baud rates of 115200
+	 - Wireless connections to the pixhawk (through the 3DR radio) have baud rates of 57600
+ - QGroundControl may sometimes take a while to display all the information once a link is established
 
 ## Setup ##
 This is the window where you can change configurations on the Pixhawk.  Everything you set from here changes settings onboard the Pixhawk.
@@ -35,7 +67,7 @@ This is the window where you can change configurations on the Pixhawk.  Everythi
 This tab simply displays the current status of the Pixhawk hardware and the PX4 software.  It also shows many of the important configuration and parameter settings and status of the required calibrations.
 
 ### Firmware ###
-This tab is where you can upload (or reupload) the default PX4 firmware to the Pixhawk.  [A guide for uploading the default PX4 firmware is located here]().  At this point all teams should be migrating you use the AA241x PX4 code, which is uploaded to the board different and [a guide to how to setup and install the PX4 code is located here]().\
+This tab is where you can upload (or reupload) the default PX4 firmware to the Pixhawk.  [A guide for uploading the default PX4 firmware is located here](https://github.com/adrnp/Firmware/wiki/Installing-Default-PX4-Firmware).  At this point all teams should be migrating you use the AA241x PX4 code, which is uploaded to the board different and [a guide to how to setup and install the PX4 code is located here](https://github.com/adrnp/Firmware/wiki/Getting-started).
 
 ### Airframe ###
 This tab is where you chose the desired airframe you want to fly.  For this class, make sure you have selected fixed wing and chosen the HobbyKing Bixler 1/2 model from the dropdown.  Once selected, click the *Apply and Restart* button in the bottom right on the screen.
