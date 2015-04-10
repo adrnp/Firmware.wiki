@@ -19,9 +19,16 @@ Please follow the following steps:
 
         make px4fmu-v2_aa241x
 
-4. Upload the code:
+4. Upload the code (do not plug in the pixhawk until instructed to do so by the build process)
+    
+    Run the following to begin the compiling and upload process
 
         make upload px4fmu-v2_aa241x
+
+    Once the code has been built you should see the following, which will indicate you should plug in your pixhawk to your computer:
+    
+        Loaded firmware for 9,0, waiting for the bootloader...
+        Found board 9,0 bootloader rev 3 on /dev/tty.usbmodem1
 
 Some notes on building the code:
 
