@@ -19,7 +19,7 @@
 
 1. [Source code intro](https://github.com/adrnp/Firmware/wiki/Source-Code-Intro)
 2. [Writing your code](https://github.com/adrnp/Firmware/wiki/Your-Code)
-3. [Creating Parameters](https://github.com/adrnp/Firmware/wiki/Parameters)
+3. [Creating parameters](https://github.com/adrnp/Firmware/wiki/Parameters)
 4. [Data structures you will encounter](https://github.com/adrnp/Firmware/wiki/Data-Structures)
 5. [Data Log Details](https://github.com/adrnp/Firmware/wiki/Log-Details)
 
