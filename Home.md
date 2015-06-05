@@ -39,3 +39,6 @@ Here are just a variety of other resources that may or may not be useful.  I do 
 1. [Main PX4 Website](https://pixhawk.org/choice)
 2. [Default PX4 Flight Modes](https://pixhawk.org/users/system_modes)
 3. [PX4 Framework Overview](https://pixhawk.org/dev/tour)
+
+## Missions ##
+All of the competition missions can be found here: [competition missions](https://github.com/adrnp/Firmware/wiki/Missions)
