@@ -7,7 +7,7 @@ Below is a list of the various log categories you will encounter in the log file
  - [Not Present in AA241x Version](#not-present-in-aa241x-version)
 
 ##### Mapping of Variables #####
-Here is a brief mapping between the variables you have access to in your code and variables in the logs (note these mappings only matter in the "aa241x" branch of the code when you begin programming your own firmware):
+Here is a brief mapping between the variables you have access to in your code and variables in the logs:
 
 [**ATT**](#att---attitude)
  - `roll` -> *Roll*
@@ -73,9 +73,6 @@ Here is a brief mapping between the variables you have access to in your code an
  - `local_pos_d_valid`
 
 ## Important Data ##
-
-Note that if it says that the data type is only present in the AA241x version of the code, those variables will *not* be in the logs when using the default Pixhawk firmware. So for PS1, you will *not* have ADAT
-
 ##### ADAT - AA241x Data
 Only present in the AA241x version of the code.  This contains the calculated auxiliary data that is not found in other log categories.
  - *Dbaro* [m] - the barometeric pressure altitude above the center of lake lag
@@ -89,12 +86,18 @@ Only present in the AA241x version of the code.  This contains the calculated au
 
 ##### AIRS - Airspeed
 
-Only meaningful if pitot tube is installed.
-
 Contains airspeed information.
  - *AirTemp* [C] - air temperature used to filter baro pressure information
  - *IndSpeed* [m/s] - indicated airspeed
  - *TrueSpeed* [m/s] - true airspeed
+
+##### AMIS - AA241x Mission Status
+
+Only present in the AA241x version of the code.  This constains the current mission status information.
+ - *CanStart* - 1: the mission is able to start; 0: uav has violated a starting condition
+ - *InMission* - 1: currently running a mission, 0: not in a mission
+ - *MisTime* [min] - the current run time of the mission (time since mission started)
+ - *Score* - your current mission score
 
 
 ##### ATSP - Attitude Setpoint
@@ -132,8 +135,11 @@ Contains information on the battery.
  - *Discharged* [mAh] - the amount of capacity that has been discharged
  - *V* [V] - the battery voltage
  - *VFilt* [V] - filtered battery voltage
+ 
+##### FIRE
+Only present in the AA241x version of the code.  Contains information on the propagation of the fire (though not reliable at the moment).
 
-##### GPOS - GPS Fused
+##### GPSOS - GPS Fused
 
 The fused GPS position estimate. It is not the raw GPS measurement. Position as calculated by the position estimator which will take more sources of information into account than just GPS, e.g. control inputs of the vehicle in a Kalman-filter implementation.
  - *Alt* [m] - altitude AMSL (Above Mean Sea Level)
@@ -223,6 +229,25 @@ Output PWM signal to the control servos.
  - *OUT2* - yaw servo
  - *OUT3* - throttle (speed controller)
 
+##### PICD - Picture Details
+
+Only present in the AA241x version of the code.  Contains the details of what the camera "saw" for the picture result.  As an example, the coordinate given by (i1, j1) will have state s1.  Due to limitations of size on a log entry, only 5 grid cell results can be shown at a time.  In the even that more than 5 grids are seen, multiple of these messages will be seen in line with an increasing *n* value.
+ - *i** - the i coordinate of the grid cell seen
+ - *j** - the j coordinate of the grid cell seen
+ - *s** - the state of the grid cell seen
+ - *n* - the number of this picture diameter result
+
+##### PICR - Picture Result
+
+Only present in the AA241x version of the code.  Contains the general information returned when a picture is taken.
+ - *CntrD* [m] - down position of the center of the picture
+ - *CntrE* [m] - east position of the center of the picture
+ - *CntrN* [m] - noth position of the center of the picture
+ - *PicD* [m] - diameter of the picture (a function of altitude)
+ - *Success* - 1: picture was successfully taken, 0: otherwise
+ - *T* [us] - timestamp since boot that the picture was taken
+ - *nCell* - the number of grid cells "seen" in the picture, if greater than 5, look for two sets of PICD messages
+
 ##### RC - RC
 
 R/C inputs for each channel ranging from -1..1, with the exception of throttle which ranges from 0..1.
@@ -252,6 +277,14 @@ Vehicle status information.
  - *FailsafeState*
  - *Landed*
  - *MainState*
+
+##### WDRP - Water Drop Result
+
+Only present in the AA241x version of the code.  The result of a water drop execution.  This is only for your help in testing, you will not be provided any of this information in flight.
+ - *Success* - 1: successfully dropped water, 0: unsuccessful
+ - *T* [us]- timestamp since boot of when the water was dropped
+ - *i* - i grid coordinate of where the water was dropped
+ - *j* - j grid coordinate of where the water was dropped
 
 ##### WIND - Wind Estimate
 
